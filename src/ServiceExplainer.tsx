@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig} from "remotion";
 import {serviceVideo} from "./data";
 import {cairo} from "./fonts";
+import {BeatPulse, BlurSlide, GradientSweep} from "./motion";
 
 const GOLD = "#eec98c";
 const FPS = 30;
@@ -39,15 +40,10 @@ const Shell: React.FC<{duration: number; children: React.ReactNode}> = ({duratio
   );
 };
 
-const Title: React.FC<{text: string; size?: number; color?: string}> = ({text, size = 92, color = "#ffffff"}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const p = spring({frame, fps, config: {damping: 16, stiffness: 85}});
-  return (
-    <div style={{fontFamily: cairo, fontWeight: 900, fontSize: size, lineHeight: 1.45,
-      color, transform: `translateY(${(1 - p) * 56}px)`, opacity: p}}>{text}</div>
-  );
-};
+const Title: React.FC<{text: string; size?: number; color?: string}> = ({text, size = 92, color = "#ffffff"}) => (
+  <BlurSlide text={text} style={{fontFamily: cairo, fontWeight: 900, fontSize: size,
+    lineHeight: 1.45, color}} />
+);
 
 const Bullets: React.FC<{items: string[]; start?: number; gap?: number}> = ({items, start = 36, gap = 42}) => {
   const frame = useCurrentFrame();
@@ -77,7 +73,10 @@ const Intro: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <Shell duration={INTRO}>
-      <Title text={serviceVideo.brand} size={124} />
+      <BeatPulse amount={0.03}>
+        <GradientSweep text={serviceVideo.brand} delay={26}
+          style={{fontFamily: cairo, fontWeight: 900, fontSize: 124, lineHeight: 1.45}} />
+      </BeatPulse>
       <div style={{width: interpolate(frame, [20, 55], [0, 360], {extrapolateRight: "clamp"}),
         height: 5, background: GOLD, borderRadius: 3, margin: "40px 0",
         boxShadow: "0 0 22px rgba(238,201,140,0.8)"}} />
