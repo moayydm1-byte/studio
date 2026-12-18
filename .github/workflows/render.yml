@@ -1,0 +1,32 @@
+name: Render videos
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Which video to render
+        type: choice
+        options: [QuranCinematic, ServiceExplainer]
+        default: QuranCinematic
+  push:
+    paths: ["src/**", "public/**", ".github/workflows/render.yml"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm install
+      - name: Fetch assets and fonts
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          bash scripts/fetch-assets.sh
+      - name: Render
+        run: |
+          COMP="${{ github.event.inputs.composition || 'QuranCinematic' }}"
+          npx remotion render src/index.ts "$COMP" "out/$COMP.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video
+          path: out/*.mp4
+          
