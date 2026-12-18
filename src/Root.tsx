@@ -6,6 +6,7 @@ import {CaptionedClip, captionedDurationInFrames} from "./CaptionedClip";
 import {Thumbnail} from "./Thumbnail";
 import {ServiceV2, serviceV2DurationInFrames} from "./ServiceV2";
 import {HadithExplainer, hadithDurationInFrames} from "./HadithExplainer";
+import {IllustratedExplainer, illustratedDurationInFrames} from "./IllustratedExplainer";
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -20,6 +21,8 @@ export const Root: React.FC = () => (
       durationInFrames={serviceV2DurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="HadithExplainer" component={HadithExplainer}
       durationInFrames={hadithDurationInFrames} fps={FPS} width={1080} height={1920} />
+    <Composition id="IllustratedExplainer" component={IllustratedExplainer}
+      durationInFrames={illustratedDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="Thumbnail" component={Thumbnail}
       durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
