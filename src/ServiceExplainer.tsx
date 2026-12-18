@@ -189,7 +189,11 @@ export const ServiceExplainer: React.FC = () => {
   return (
     <AbsoluteFill>
       <Glow />
-      <Audio src={staticFile("ambient.mp3")} loop />
+      <Audio src={staticFile(serviceVideo.music)} loop
+        volume={(f) => Math.min(
+          interpolate(f, [0, 40], [0, 0.3], {extrapolateRight: "clamp"}),
+          interpolate(f, [serviceDurationInFrames - 70, serviceDurationInFrames], [0.3, 0],
+            {extrapolateLeft: "clamp"}))} />
       {seq("intro", INTRO, <Intro />)}
       {seq("problem", PROBLEM, <Problem />)}
       {serviceVideo.points.map((_, i) => seq(`service-${i}`, SERVICE, <Service index={i} />))}
