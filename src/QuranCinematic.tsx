@@ -186,7 +186,7 @@ export const QuranCinematic: React.FC = () => {
       durationInFrames={Math.round(quranVideo.closingSeconds * fps)}><Closing /></Sequence>);
   return (
     <AbsoluteFill style={{backgroundColor: "#04050c"}}>
-      <Audio src={staticFile("ambient.mp3")} />
+      <Audio src={staticFile(quranVideo.music)} loop volume={(f) => interpolate(f, [0, 45], [0, 0.16], {extrapolateRight: "clamp"})} />
       {parts}
     </AbsoluteFill>
   );
