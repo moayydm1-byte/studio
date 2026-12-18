@@ -2,6 +2,7 @@ import React from "react";
 import {Composition} from "remotion";
 import {QuranCinematic, quranDurationInFrames} from "./QuranCinematic";
 import {ServiceExplainer, serviceDurationInFrames} from "./ServiceExplainer";
+import {CaptionedClip, captionedDurationInFrames} from "./CaptionedClip";
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -10,5 +11,7 @@ export const Root: React.FC = () => (
       durationInFrames={quranDurationInFrames(FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="ServiceExplainer" component={ServiceExplainer}
       durationInFrames={serviceDurationInFrames} fps={FPS} width={1080} height={1920} />
+    <Composition id="CaptionedClip" component={CaptionedClip}
+      durationInFrames={captionedDurationInFrames} fps={FPS} width={1080} height={1920} />
   </>
 );
