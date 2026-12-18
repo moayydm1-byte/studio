@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p public/assets public/fonts
+mkdir -p public/assets public/fonts public/music
 dl() { [ -s "$2" ] || curl -sL -o "$2" "$1"; }
 dl "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000264/GSFC_20171208_Archive_e000264~orig.jpg" public/assets/sun.jpg
 dl "https://images-assets.nasa.gov/image/KSC-20240819-PH-JBS01_0022/KSC-20240819-PH-JBS01_0022~large.jpg" public/assets/moon.jpg
@@ -16,4 +16,9 @@ if [ ! -s public/ambient.mp3 ]; then
   ffmpeg -y -v error -f lavfi -i "aevalsrc=0.09*sin(2*PI*174.61*t)+0.06*sin(2*PI*261.63*t)+0.05*sin(2*PI*349.23*t):s=44100:d=26" \
     -af "afade=t=in:d=2,afade=t=out:st=24:d=2,volume=0.45" public/ambient.mp3
 fi
+music="https://incompetech.com/music/royalty-free/mp3-royaltyfree"
+dl "$music/Carefree.mp3" public/music/upbeat.mp3
+dl "$music/Meditation%20Impromptu%2001.mp3" public/music/calm.mp3
+dl "$music/Floating%20Cities.mp3" public/music/cinematic.mp3
+dl "$music/Sovereign.mp3" public/music/epic.mp3
 echo "assets ready"
