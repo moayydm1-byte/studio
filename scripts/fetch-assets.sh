@@ -22,3 +22,6 @@ dl "$music/Meditation%20Impromptu%2001.mp3" public/music/calm.mp3
 dl "$music/Floating%20Cities.mp3" public/music/cinematic.mp3
 dl "$music/Sovereign.mp3" public/music/epic.mp3
 echo "assets ready"
+
+# Cairo skyline (Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons)
+curl -sL -A "Mozilla/5.0" "https://commons.wikimedia.org/wiki/Special:FilePath/Cairo_skyline,_Nile_River,_Egypt.jpg?width=1600" -o public/assets/cairo.jpg
