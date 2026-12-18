@@ -4,6 +4,7 @@ import {QuranCinematic, quranDurationInFrames} from "./QuranCinematic";
 import {ServiceExplainer, serviceDurationInFrames} from "./ServiceExplainer";
 import {CaptionedClip, captionedDurationInFrames} from "./CaptionedClip";
 import {Thumbnail} from "./Thumbnail";
+import {ServiceV2, serviceV2DurationInFrames} from "./ServiceV2";
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -14,6 +15,8 @@ export const Root: React.FC = () => (
       durationInFrames={serviceDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="CaptionedClip" component={CaptionedClip}
       durationInFrames={captionedDurationInFrames} fps={FPS} width={1080} height={1920} />
+    <Composition id="ServiceV2" component={ServiceV2}
+      durationInFrames={serviceV2DurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="Thumbnail" component={Thumbnail}
       durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
