@@ -9,6 +9,7 @@ import {HadithExplainer, hadithDurationInFrames} from "./HadithExplainer";
 import {IllustratedExplainer, illustratedDurationInFrames} from "./IllustratedExplainer";
 import {NightStory, nightStoryDurationInFrames} from "./NightStory";
 import {CaptionStyles, captionStylesDurationInFrames} from "./CaptionStyles";
+import {CartoonExplainer, cartoonDurationInFrames} from "./CartoonExplainer";
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -29,6 +30,8 @@ export const Root: React.FC = () => (
       durationInFrames={nightStoryDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="CaptionStyles" component={CaptionStyles}
       durationInFrames={captionStylesDurationInFrames} fps={FPS} width={1080} height={1920} />
+    <Composition id="CartoonExplainer" component={CartoonExplainer}
+      durationInFrames={cartoonDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="Thumbnail" component={Thumbnail}
       durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
