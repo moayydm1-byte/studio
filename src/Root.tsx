@@ -8,6 +8,7 @@ import {ServiceV2, serviceV2DurationInFrames} from "./ServiceV2";
 import {HadithExplainer, hadithDurationInFrames} from "./HadithExplainer";
 import {IllustratedExplainer, illustratedDurationInFrames} from "./IllustratedExplainer";
 import {NightStory, nightStoryDurationInFrames} from "./NightStory";
+import {CaptionStyles, captionStylesDurationInFrames} from "./CaptionStyles";
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -26,6 +27,8 @@ export const Root: React.FC = () => (
       durationInFrames={illustratedDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="NightStory" component={NightStory}
       durationInFrames={nightStoryDurationInFrames} fps={FPS} width={1080} height={1920} />
+    <Composition id="CaptionStyles" component={CaptionStyles}
+      durationInFrames={captionStylesDurationInFrames} fps={FPS} width={1080} height={1920} />
     <Composition id="Thumbnail" component={Thumbnail}
       durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
